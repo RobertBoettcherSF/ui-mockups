@@ -2,6 +2,16 @@
 
 **Live gallery:** https://robertboettchersf.github.io/ui-mockups/
 
+## Contents
+
+- [How it works](#how-it-works)
+- [Gallery](#gallery)
+- [How to open](#how-to-open)
+- [License](#license)
+- [Details](#details)
+- [Desktop OS mockups](#desktop-os-mockups)
+- [Languages (v1.13.5)](#languages-v1135)
+
 ## How it works
 
 All texts, number/unit formatting, time-zone labels and per-country place data come from a
