@@ -1,6 +1,7 @@
 with UIM.Translate;
 with UIM.Format;
 with UIM.Places;
+with UIM.Ship;
 
 package body UIM.API is
 
@@ -93,6 +94,9 @@ package body UIM.API is
       Add ((1 => Character'Val (48 + Off mod 10)));
       return N;
    end Zone;
+
+   function Ship (Query, A, B : Integer) return Integer is
+     (UIM.Ship.Value (Query, A, B));
 
    function Version return Integer is
    begin

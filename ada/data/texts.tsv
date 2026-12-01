@@ -787,3 +787,123 @@ Olives	Oliven	Olivos	Oliviers
 Sunflower	Sonnenblumen	Girasol	Tournesol
 Vines	Reben	Viñedos	Vignes
 Voice	Stimme	Voz	Voix
+# --- v1.14.0 ship screens: gallery
+Deck security camera with switchable console view	Deck-Überwachungskamera mit umschaltbarer Konsolenansicht	Cámara de seguridad de cubierta con vista de consola conmutable	Caméra de sécurité de pont avec vue console commutable
+Probe capture with six grapple lines and live tracking	Sondenbergung mit sechs Greifleinen und Live-Verfolgung	Captura de sonda con seis cables de garfio y seguimiento en vivo	Capture de sonde avec six câbles de grappin et suivi en direct
+Bridge wall display with reactor cores and status	Brücken-Wandanzeige mit Reaktorkernen und Status	Pantalla mural del puente con núcleos de reactor y estado	Écran mural de passerelle avec cœurs de réacteur et état
+Deck Camera	Deck-Kamera	Cámara de cubierta	Caméra de pont
+Probe Grapple	Sondengreifer	Garfios de sonda	Grappins de sonde
+Bridge Reactors	Brücke: Reaktoren	Puente: reactores	Passerelle : réacteurs
+# --- deck-camera
+Deck lights	Deckbeleuchtung	Luces de cubierta	Éclairage du pont
+Zoom	Zoom	Zoom	Zoom
+LIVE	LIVE	EN DIRECTO	EN DIRECT
+CAMERA # · DECK #	KAMERA # · DECK #	CÁMARA # · CUBIERTA #	CAMÉRA # · PONT #
+ALARM: NO PRESSURE · DECK VENTED	ALARM: KEIN DRUCK · DECK OFFEN ZUM ALL	ALARMA: SIN PRESIÓN · CUBIERTA ABIERTA AL VACÍO	ALARME : PAS DE PRESSION · PONT OUVERT AU VIDE
+Camera feed closed	Kamerabild geschlossen	Imagen de cámara cerrada	Flux caméra fermé
+The camera is still recording.	Die Kamera zeichnet weiter auf.	La cámara sigue grabando.	La caméra enregistre toujours.
+Reconnect	Neu verbinden	Reconectar	Reconnecter
+Prev	Zurück	Anterior	Précédent
+Next	Weiter	Siguiente	Suivant
+Switch view	Ansicht wechseln	Cambiar vista	Changer de vue
+Exit	Beenden	Salir	Quitter
+Scanlines	Bildzeilen	Líneas de barrido	Lignes de balayage
+Change deck every # s	Deck alle # s wechseln	Cambiar de cubierta cada # s	Changer de pont toutes les # s
+Close	Schließen	Cerrar	Fermer
+HANGAR DECK	HANGARDECK	CUBIERTA DEL HANGAR	PONT HANGAR
+CARGO HOLD	FRACHTRAUM	BODEGA DE CARGA	SOUTE
+ENGINEERING	MASCHINENRAUM	SALA DE MÁQUINAS	SALLE DES MACHINES
+CREW QUARTERS	CREWQUARTIERE	CAMAROTES DE LA TRIPULACIÓN	QUARTIERS DE L'ÉQUIPAGE
+MEDICAL BAY	KRANKENSTATION	ENFERMERÍA	INFIRMERIE
+OBSERVATION DECK	BEOBACHTUNGSDECK	CUBIERTA DE OBSERVACIÓN	PONT D'OBSERVATION
+Deck: #/#	Deck: #/#	Cubierta: #/#	Pont : #/#
+Pressure: # kPa	Druck: # kPa	Presión: # kPa	Pression : # kPa
+Oxygen: #%	Sauerstoff: # %	Oxígeno: # %	Oxygène : # %
+Gravity: # g	Schwerkraft: # g	Gravedad: # g	Gravité : # g
+Radiation: # mR	Strahlung: # mR	Radiación: # mR	Rayonnement : # mR
+Oxygen	Sauerstoff	Oxígeno	Oxygène
+Gravity	Schwerkraft	Gravedad	Gravité
+Radiation	Strahlung	Radiación	Rayonnement
+Lights on	Licht an	Luces encendidas	Éclairage allumé
+Lights off	Licht aus	Luces apagadas	Éclairage éteint
+← → change deck	← → Deck wechseln	← → cambiar de cubierta	← → changer de pont
+Deck #, pressure zero. Alarm: no pressure.	Deck #, Druck null. Alarm: kein Druck.	Cubierta #, presión cero. Alarma: sin presión.	Pont #, pression nulle. Alarme : pas de pression.
+Deck #, pressure normal.	Deck #, Druck normal.	Cubierta #, presión normal.	Pont #, pression normale.
+# --- probe-grapple
+GRAPPLE CONTROL	GREIFERSTEUERUNG	CONTROL DE GARFIOS	COMMANDE DES GRAPPINS
+Pause	Pause	Pausa	Pause
+Resume	Fortsetzen	Reanudar	Reprendre
+Restart	Neu starten	Reiniciar	Redémarrer
+Mode	Modus	Modo	Mode
+Automatic	Automatisch	Automático	Automatique
+NEW TRACK / ID #	NEUE SPUR / ID #	NUEVA TRAZA / ID #	NOUVELLE PISTE / ID #
+X: start position = # (local X: #)	X: Startposition = # (lokal X: #)	X: posición inicial = # (local X: #)	X : position initiale = # (locale X : #)
+Y: start position = # (local Y: #)	Y: Startposition = # (lokal Y: #)	Y: posición inicial = # (local Y: #)	Y : position initiale = # (locale Y : #)
+Z: start position = # (local Z: #)	Z: Startposition = # (lokal Z: #)	Z: posición inicial = # (local Z: #)	Z : position initiale = # (locale Z : #)
+CAPTURE CONFIRMED	BERGUNG BESTÄTIGT	CAPTURA CONFIRMADA	CAPTURE CONFIRMÉE
+GRAPPLE LINES EXTENDING	GREIFLEINEN FAHREN AUS	CABLES DE GARFIO EXTENDIÉNDOSE	CÂBLES DE GRAPPIN EN EXTENSION
+REELING IN	EINHOLEN	RECOGIENDO	RAPPEL EN COURS
+TRACKING	VERFOLGUNG	SEGUIMIENTO	SUIVI
+Elapsed	Vergangen	Transcurrido	Écoulé
+Grapple lines	Greifleinen	Cables de garfio	Câbles de grappin
+Target	Ziel	Objetivo	Cible
+Probe	Sonde	Sonda	Sonde
+Hold distance	Haltedistanz	Distancia de sujeción	Distance de maintien
+HOOK LOAD	HAKENLAST	CARGA DE GANCHOS	CHARGE DES CROCHETS
+Hook #	Haken #	Gancho #	Crochet #
+MOTOR SUPPLY	MOTORVERSORGUNG	ALIMENTACIÓN DE MOTORES	ALIMENTATION MOTEURS
+Supply voltage	Versorgungsspannung	Tensión de alimentación	Tension d'alimentation
+Support frame	Halterahmen	Bastidor de soporte	Cadre de support
+Winch motors	Windenmotoren	Motores de cabrestante	Moteurs de treuil
+Locked	Verriegelt	Bloqueado	Verrouillé
+Free	Frei	Libre	Libre
+Running	Läuft	En marcha	En marche
+Holding	Hält	Sujetando	Maintien
+Ready	Bereit	Listo	Prêt
+Probe held · grapples locked	Sonde gehalten · Greifer verriegelt	Sonda sujeta · garfios bloqueados	Sonde maintenue · grappins verrouillés
+UNIT	EINHEIT	UNIDAD	UNITÉ
+DISTANCE	DISTANZ	DISTANCIA	DISTANCE
+RA	RA	AR	AD
+DEC	DEK	DEC	DÉC
+ID #	ID #	ID #	ID #
+Probe captured. Grapples locked.	Sonde geborgen. Greifer verriegelt.	Sonda capturada. Garfios bloqueados.	Sonde capturée. Grappins verrouillés.
+New track. Grapple lines extending.	Neue Spur. Greifleinen fahren aus.	Nueva traza. Cables de garfio extendiéndose.	Nouvelle piste. Câbles de grappin en extension.
+Reeling in. Distance # metres.	Einholen. Abstand # Meter.	Recogiendo. Distancia # metros.	Rappel en cours. Distance # mètres.
+# --- bridge-reactors
+PRIMARY CORE	HAUPTKERN	NÚCLEO PRINCIPAL	CŒUR PRINCIPAL
+SUBSYSTEM STATUS	SUBSYSTEMSTATUS	ESTADO DE SUBSISTEMAS	ÉTAT DES SOUS-SYSTÈMES
+TRAJECTORY CLUSTER	BAHNCLUSTER	CÚMULO DE TRAYECTORIAS	GRAPPE DE TRAJECTOIRES
+ALERTS	MELDUNGEN	ALERTAS	ALERTES
+REACTOR CORES	REAKTORKERNE	NÚCLEOS DEL REACTOR	CŒURS DE RÉACTEUR
+REACTOR DETAIL	REAKTORDETAILS	DETALLE DEL REACTOR	DÉTAIL DU RÉACTEUR
+REACTOR LOAD	REAKTORLAST	CARGA DEL REACTOR	CHARGE DES RÉACTEURS
+REACTOR #	REAKTOR #	REACTOR #	RÉACTEUR #
+Reactor #	Reaktor #	Reactor #	Réacteur #
+Temperature	Temperatur	Temperatura	Température
+Coolant flow	Kühlmittelfluss	Flujo de refrigerante	Débit de refroidissement
+Load	Last	Carga	Charge
+Click a reactor to see its readings.	Reaktor anklicken, um seine Werte zu sehen.	Haga clic en un reactor para ver sus lecturas.	Cliquez sur un réacteur pour voir ses mesures.
+Duty Officer:	Wachleitung:	Guardia de servicio:	Responsable de quart :
+Engineer on watch:	Technik im Dienst:	Ingeniería de guardia:	Ingénierie de quart :
+Ship time:	Bordzeit:	Hora de a bordo:	Heure de bord :
+Output: # MW	Leistung: # MW	Potencia: # MW	Puissance : # MW
+Life support	Lebenserhaltung	Soporte vital	Support vital
+Navigation	Navigation	Navegación	Navigation
+Communications	Kommunikation	Comunicaciones	Communications
+Thermal control	Wärmeregelung	Control térmico	Contrôle thermique
+Gravity generator	Schwerkraftgenerator	Generador de gravedad	Générateur de gravité
+Hull sensors	Rumpfsensoren	Sensores del casco	Capteurs de coque
+Auxiliary power	Hilfsenergie	Energía auxiliar	Énergie auxiliaire
+Water recycling	Wasseraufbereitung	Reciclaje de agua	Recyclage de l'eau
+Docking clamps	Andockklammern	Abrazaderas de atraque	Pinces d'amarrage
+Long-range sensors	Langstreckensensoren	Sensores de largo alcance	Capteurs longue portée
+Standby	Bereitschaft	En espera	En veille
+Nominal	Nominal	Nominal	Nominal
+Alert light #	Meldeleuchte #	Luz de alerta #	Voyant d'alerte #
+Warning: light #	Warnung: Leuchte #	Aviso: luz #	Alerte : voyant #
+All normal	Alles normal	Todo normal	Tout est normal
+Warning: high load	Warnung: hohe Last	Aviso: carga alta	Alerte : charge élevée
+Warning: reactor # load high	Warnung: Reaktor # hohe Last	Aviso: reactor # con carga alta	Alerte : réacteur # charge élevée
+All reactors normal	Alle Reaktoren normal	Todos los reactores normales	Tous les réacteurs normaux
+Reactor #: temperature # degrees, load # percent.	Reaktor #: Temperatur # Grad, Last # Prozent.	Reactor #: temperatura # grados, carga # por ciento.	Réacteur # : température # degrés, charge # pour cent.
+Warning. Reactor # load high.	Warnung. Reaktor # hohe Last.	Aviso. Reactor # con carga alta.	Alerte. Réacteur # charge élevée.

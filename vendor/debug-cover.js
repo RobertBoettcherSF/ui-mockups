@@ -5,7 +5,7 @@
    Other scripts: DebugCover.log(type,data), DebugCover.state(name,fn). */
 (function(){
   if(window.DebugCover)return;
-  var APPV='1.13.5', MAX=500, t0=performance.now();
+  var APPV='1.14.0', MAX=500, t0=performance.now();
   var mock=(location.pathname.split('/').filter(Boolean).slice(-2,-1)[0])||document.title||'root';
   var log=[], providers={};
   function ev(type,d){var e={t:new Date().toISOString(),ms:Math.round(performance.now()-t0),type:type};if(d)for(var k in d)e[k]=d[k];log.push(e);if(log.length>MAX)log.shift();}
@@ -21,7 +21,7 @@
   rl.style.cssText=base+'top:32px;right:8px;display:none;cursor:pointer;font:bold 13px monospace;background:#00e676;color:#000;border:2px solid #000';
   var dbg=document.createElement('button');dbg.textContent='Debug';dbg.setAttribute('data-dbg','1');
   dbg.style.cssText=base+'bottom:10px;left:10px;cursor:pointer;background:#b3261e;color:#fff;border:1px solid #e57373;font-weight:bold';
-  function place(){var v=null;document.querySelectorAll('button[data-dbg]').forEach(function(b){if(b!==dbg&&b!==rl&&/voice/i.test(b.textContent))v=b;});
+  function place(){var v=null;document.querySelectorAll('button[data-dbg]').forEach(function(b){if(b!==dbg&&b!==rl&&(b.id==='vc-btn'||/voice/i.test(b.textContent)))v=b;});
     if(v){var r=v.getBoundingClientRect();dbg.style.left=Math.round(r.right+8)+'px';}}
   function cmp(a,b){a=a.split('.').map(Number);b=b.split('.').map(Number);for(var i=0;i<3;i++){if((a[i]||0)!==(b[i]||0))return (a[i]||0)-(b[i]||0);}return 0;}
   function check(){try{fetch(ROOT+'version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():'';}).then(function(t){

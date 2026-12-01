@@ -1,4 +1,4 @@
-# What stays untranslated (v1.13.5)
+# What stays untranslated (v1.14.0)
 
 The language flags (🇩🇪 🇬🇧 🇪🇸 🇫🇷) switch every on-screen text, number format,
 clock format, unit and map place through the Ada core (`ada/`). The things

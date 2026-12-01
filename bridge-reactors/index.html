@@ -1,0 +1,132 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script src="../vendor/uim-core.js?v=1.14.0"></script><script src="../vendor/lang.js?v=1.14.0"></script><title>Bridge Reactors</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#00030b;color:#bfe3ff;font:12px/1.35 "Arial Narrow",Arial,sans-serif;letter-spacing:.05em;overflow:hidden}
+#app{position:absolute;top:28px;left:0;right:0;bottom:0;padding:10px 10px 46px;display:grid;grid-template-columns:1.05fr 1.2fr 1.15fr 74px;grid-template-rows:1fr 1fr auto auto;gap:10px;
+ background:radial-gradient(ellipse at 50% 40%,#04163a 0,#00030b 75%)}
+.pn{position:relative;border:1px solid #2069c4;background:linear-gradient(#03173d,#010a20);box-shadow:inset 0 0 22px #0b4bb044,0 0 10px #0d58c055;padding:10px;min-width:0;min-height:0;overflow:hidden}
+.pn h4{margin:0 0 6px;font-size:11px;letter-spacing:.2em;color:#7cc8ff;font-weight:normal}
+.pn canvas{position:absolute;left:0;right:0;bottom:0;top:26px;width:100%;height:calc(100% - 26px);filter:blur(.35px)}
+#core{grid-column:1;grid-row:1}#stat{grid-column:2;grid-row:1}#map{grid-column:3;grid-row:1/3}#lights{grid-column:4;grid-row:1/4}
+#sph{grid-column:1;grid-row:2}#det{grid-column:2;grid-row:2}#arcs{grid-column:1/4;grid-row:3;height:150px}#crew{grid-column:1/5;grid-row:4}
+#out{position:absolute;left:10px;bottom:8px;z-index:2;color:#fff;font-size:15px;text-shadow:0 0 8px #4fb6ff}
+#stat table{width:100%;border-collapse:collapse}#stat td{padding:3px 4px;border-bottom:1px solid #0e3266}
+#stat td:last-child{text-align:right;color:#7dffb0}#stat td.sb{color:#ffc35a}
+#lights{display:flex;flex-direction:column;align-items:center;gap:0;padding:10px 4px}
+#lights h4{font-size:10px;letter-spacing:.1em;text-align:center}
+#dots{display:flex;flex-direction:column;justify-content:space-around;flex:1;gap:6px}
+.dot{width:16px;height:16px;border-radius:50%;background:#7a3b06;box-shadow:0 0 6px #ff8a1e66;border:1px solid #ff9d3a}
+.dot.w{background:#ffe14d;border-color:#fff3a0;animation:dw 2.4s ease-in-out infinite}
+@keyframes dw{0%,100%{box-shadow:0 0 6px #ffe14d}50%{box-shadow:0 0 18px #ffe14d;background:#fff6b0}}
+#lcap{font-size:10px;text-align:center;color:#ffc35a;min-height:26px}
+#rb{position:absolute;left:10px;right:10px;bottom:8px;z-index:2;display:flex;gap:6px}
+.btn{flex:1;background:#062a5a;border:1px solid #4fa8ff;color:#e9f6ff;font:13px "Arial Narrow",Arial,sans-serif;letter-spacing:.06em;padding:6px 8px;min-height:36px;cursor:pointer}
+.btn:hover{background:#0b3c7c}.btn[aria-pressed=true]{background:#1a5bb0;border-color:#cfe9ff;box-shadow:0 0 10px #4fb6ff}
+.btn.w{border-color:#ffe14d;color:#fff3a0}
+#det .big{font-size:16px;color:#fff;margin:2px 0 8px;letter-spacing:.12em}
+#det .row{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #0e3266;font-size:13px}#det .row b{color:#fff;font-weight:normal}
+#det .row b.w{color:#ffe14d}
+#det canvas#spark{position:static;width:100%;height:46px;display:block;margin-top:8px}
+#det .hint{color:#6fa6d8;font-size:11px;margin-top:6px}
+#crew{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;padding:7px 10px;font-size:12px}#crew b{color:#fff;font-weight:normal}
+@media (max-width:600px){
+ html,body{overflow:auto;height:auto}
+ #app{position:relative;top:auto;margin-top:28px;display:flex;flex-direction:column;padding:8px 8px 60px}
+ .pn{flex:none}#core,#sph{height:240px}#map{height:260px}#arcs{height:150px}
+ #lights{flex-direction:row;flex-wrap:wrap;justify-content:center;padding:8px;gap:6px}#lights h4{width:100%;margin:0}
+ #dots{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:10px}#lcap{width:100%}
+ .btn{min-height:44px}
+}
+</style><script src="../vendor/debug-cover.js?v=1.14.0"></script><script src="../vendor/top-bar.js?v=1.14.0"></script>
+</head><body>
+<div id="app">
+ <div class="pn" id="core"><h4>PRIMARY CORE</h4><canvas id="cRing"></canvas><div id="out"></div></div>
+ <div class="pn" id="stat"><h4>SUBSYSTEM STATUS</h4><table><tbody id="rows"></tbody></table></div>
+ <div class="pn" id="map"><h4>TRAJECTORY CLUSTER</h4><canvas id="cMap"></canvas></div>
+ <div class="pn" id="lights"><h4>ALERTS</h4><div id="dots"></div><div id="lcap"></div></div>
+ <div class="pn" id="sph"><h4>REACTOR CORES</h4><canvas id="cSph"></canvas><div id="rb"></div></div>
+ <div class="pn" id="det"><h4>REACTOR DETAIL</h4><div class="big" id="dn"></div>
+  <div class="row"><span>Temperature</span><b id="dT"></b></div>
+  <div class="row"><span>Coolant flow</span><b id="dF"></b></div>
+  <div class="row"><span>Load</span><b id="dL"></b></div>
+  <div class="row"><span>Status</span><b id="dS"></b></div>
+  <canvas id="spark"></canvas>
+  <div class="hint">Click a reactor to see its readings.</div></div>
+ <div class="pn" id="arcs"><h4>REACTOR LOAD</h4><canvas id="cArc"></canvas></div>
+ <div class="pn" id="crew"><span>Duty Officer: <b>M. Venn</b></span><span>Engineer on watch: <b>K. Ashby</b></span><span>Ship time: <b id="clk" data-notr></b></span><span id="wst"></span></div>
+</div>
+<script>
+(function(){
+// Reactor temperature, flow, load, output, alert lights and subsystem states
+// come from the Ada core: ada/src/uim-ship.ads (UIM.ship). This script only draws them.
+var Q={count:20,temp:21,flow:22,load:23,out:24,light:25,warn:26,standby:27};
+var S=function(q,a,b){return UIM.ship(q,a,b);};
+var $=function(i){return document.getElementById(i);};
+var t0=performance.now(),tick=0,sel=1,hist=[[],[],[],[]],warnWas=[0,0,0,0];
+var log=function(t,d){if(window.DebugCover)DebugCover.log(t,d);};
+var SYS=['Life support','Navigation','Communications','Thermal control','Gravity generator','Hull sensors','Auxiliary power','Water recycling','Docking clamps','Long-range sensors'];
+SYS.forEach(function(n){var r=document.createElement('tr');r.innerHTML='<td></td><td></td>';r.cells[0].textContent=n;$('rows').appendChild(r);});
+for(var i=0;i<12;i++){var d=document.createElement('div');d.className='dot';d.title='Alert light '+(i+1);$('dots').appendChild(d);}
+for(var r=1;r<=3;r++){var b=document.createElement('button');b.className='btn';b.textContent='Reactor '+r;b.dataset.r=r;b.onclick=function(){pick(+this.dataset.r,'click');};$('rb').appendChild(b);}
+function R(r){return {reactor:r,temperature:S(Q.temp,r,tick),flow:S(Q.flow,r,tick),load:S(Q.load,r,tick),warning:S(Q.warn,r,tick)===1};}
+function line(){var a=R(sel);return 'Reactor '+sel+': temperature '+a.temperature+' degrees, load '+a.load+' percent.';}
+function say(t,k){if(window.VoiceCover&&VoiceCover.say)VoiceCover.say(t,k);}
+function pick(r,why){sel=r;log('reactor',{reactor:r,why:why,readings:R(r)});ui();say(line(),'reactor-'+r);}
+function ui(){
+ $('out').textContent='Output: '+S(Q.out,0,tick).toLocaleString('en-GB')+' MW';
+ var rows=$('rows').children;for(var i=0;i<SYS.length;i++){var sb=S(Q.standby,i+1,tick)===1;rows[i].cells[1].textContent=sb?'Standby':'Nominal';rows[i].cells[1].className=sb?'sb':'';}
+ var dots=$('dots').children,w=[];for(var j=0;j<12;j++){var on=S(Q.light,j+1,tick)===1;dots[j].classList.toggle('w',on);if(on)w.push(j+1);}
+ $('lcap').textContent=w.length?'Warning: light '+w.join(', '):'All normal';
+ var a=R(sel);$('dn').textContent='REACTOR '+sel;$('dT').textContent=a.temperature+' °C';$('dF').textContent=a.flow+' kg/s';$('dL').textContent=a.load+'%';
+ $('dS').textContent=a.warning?'Warning: high load':'Normal';$('dS').className=a.warning?'w':'';$('dL').className=a.warning?'w':'';
+ var bs=$('rb').children,ws=[];for(var r=1;r<=3;r++){var wr=S(Q.warn,r,tick)===1;bs[r-1].setAttribute('aria-pressed',r===sel);bs[r-1].classList.toggle('w',wr);if(wr)ws.push(r);
+  if(wr&&!warnWas[r]){log('reactor-warning',{reactor:r,load:S(Q.load,r,tick)});say('Warning. Reactor '+r+' load high.','warn-'+r);}warnWas[r]=wr?1:0;}
+ $('wst').textContent=ws.length?'Warning: reactor '+ws.join(', ')+' load high':'All reactors normal';$('wst').style.color=ws.length?'#ffe14d':'#7dffb0';
+ $('clk').textContent=UIM.time(new Date());
+}
+// canvases --------------------------------------------------------
+var C={};['cRing','cMap','cSph','cArc','spark'].forEach(function(id){C[id]={el:$(id),x:$(id).getContext('2d'),w:0,h:0};});
+function size(){for(var k in C){var c=C[k],r=c.el.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);c.w=r.width;c.h=r.height;c.el.width=r.width*d;c.el.height=r.height*d;c.x.setTransform(d,0,0,d,0,0);}}
+function ring(s){var c=C.cRing,x=c.x,W=c.w,H=c.h,cx=W/2,cy=H/2-6,R0=Math.min(W,H)*.42,p=.5+.5*Math.sin(s*2*Math.PI/4);x.clearRect(0,0,W,H);  // 4 s pulse
+ for(var i=0;i<6;i++){x.beginPath();x.arc(cx,cy,R0*(1-i*.14),0,7);x.strokeStyle='rgba(110,190,255,'+(.25+.1*i)+')';x.lineWidth=i===0?2:1;x.stroke();}
+ var g=x.createRadialGradient(cx,cy,2,cx,cy,R0*.35);g.addColorStop(0,'rgba(220,245,255,'+(.75+.25*p)+')');g.addColorStop(1,'rgba(40,140,255,0)');x.fillStyle=g;x.beginPath();x.arc(cx,cy,R0*(.3+.05*p),0,7);x.fill();
+ for(var r=1;r<=3;r++){var l=S(Q.load,r,tick)/100,rr=R0*(.86-r*.14);x.beginPath();x.arc(cx,cy,rr,-Math.PI/2,-Math.PI/2+l*Math.PI*2);x.strokeStyle=S(Q.warn,r,tick)?'#ffe14d':(r===sel?'#e6f6ff':'#4fb6ff');x.lineWidth=4;x.stroke();}
+ x.lineWidth=1;x.strokeStyle='rgba(110,190,255,.5)';for(var a=0;a<36;a++){var an=a/36*Math.PI*2+s*.05;x.beginPath();x.moveTo(cx+Math.cos(an)*R0,cy+Math.sin(an)*R0);x.lineTo(cx+Math.cos(an)*R0*1.06,cy+Math.sin(an)*R0*1.06);x.stroke();}}
+var nodes=[];(function(){var sd=3;function rn(){sd=(sd*16807)%2147483647;return sd/2147483647;}var cols=['#4fb6ff','#ff9d3a','#5dff9a','#ff5a8a','#ffe14d'];
+ for(var i=0;i<26;i++)nodes.push({x:.1+rn()*.8,y:.08+rn()*.84,c:cols[i%5],p:rn()*6,l:i<5?'TR-'+(i+1):''});})();
+function map(s){var c=C.cMap,x=c.x,W=c.w,H=c.h;x.clearRect(0,0,W,H);x.strokeStyle='rgba(80,150,230,.15)';x.lineWidth=1;
+ for(var gx=0;gx<W;gx+=40){x.beginPath();x.moveTo(gx,0);x.lineTo(gx,H);x.stroke();}for(var gy=0;gy<H;gy+=40){x.beginPath();x.moveTo(0,gy);x.lineTo(W,gy);x.stroke();}
+ var P=nodes.map(function(n){return [n.x*W+Math.sin(s*.08+n.p)*6,n.y*H+Math.cos(s*.07+n.p)*6];});
+ x.strokeStyle='rgba(150,210,255,.35)';for(var i=0;i<P.length;i++)for(var j=i+1;j<P.length;j++){var dx=P[i][0]-P[j][0],dy=P[i][1]-P[j][1];if(dx*dx+dy*dy<Math.pow(Math.min(W,H)*.22,2)){x.beginPath();x.moveTo(P[i][0],P[i][1]);x.lineTo(P[j][0],P[j][1]);x.stroke();}}
+ // planned path through the first five nodes
+ x.strokeStyle='#ff9d3a';x.lineWidth=1.6;x.setLineDash([6,4]);x.beginPath();for(var k=0;k<5;k++)x[k?'lineTo':'moveTo'](P[k][0],P[k][1]);x.stroke();x.setLineDash([]);
+ P.forEach(function(p,i){var n=nodes[i];x.fillStyle=n.c;x.shadowColor=n.c;x.shadowBlur=8;x.beginPath();x.arc(p[0],p[1],i<5?4.5:3,0,7);x.fill();x.shadowBlur=0;if(n.l){x.fillStyle='#cfe9ff';x.font='10px monospace';x.fillText(n.l,p[0]+7,p[1]-6);}});
+ var f=(s*.04)%1,a=Math.floor(f*4),b=f*4-a,sx=P[a][0]+(P[a+1][0]-P[a][0])*b,sy=P[a][1]+(P[a+1][1]-P[a][1])*b;x.strokeStyle='#fff';x.beginPath();x.arc(sx,sy,7,0,7);x.stroke();}
+function sph(s){var c=C.cSph,x=c.x,W=c.w,H=c.h-52,cx=W/2,cy=H/2+4,R0=Math.min(W,H)*.42,rot=s*.12;x.clearRect(0,0,c.w,c.h);
+ x.strokeStyle='rgba(120,200,255,.55)';x.lineWidth=1;
+ for(var la=-60;la<=60;la+=30){var yy=cy+R0*Math.sin(la*Math.PI/180),rr=R0*Math.cos(la*Math.PI/180);x.beginPath();x.ellipse(cx,yy,rr,rr*.22,0,0,7);x.stroke();}
+ for(var lo=0;lo<180;lo+=22.5){var an=lo*Math.PI/180+rot;x.beginPath();x.ellipse(cx,cy,Math.abs(Math.cos(an))*R0,R0,0,0,7);x.stroke();}
+ x.strokeStyle='#8fd3ff';x.lineWidth=1.6;x.beginPath();x.arc(cx,cy,R0,0,7);x.stroke();
+ for(var r=1;r<=3;r++){var an2=rot*.5+r*2.094,px=cx+Math.cos(an2)*R0*.55,py=cy+Math.sin(an2)*R0*.2,w=S(Q.warn,r,tick);x.fillStyle=w?'#ffe14d':(r===sel?'#ffffff':'#4fb6ff');x.shadowColor=x.fillStyle;x.shadowBlur=12;x.beginPath();x.arc(px,py,r===sel?6:4,0,7);x.fill();x.shadowBlur=0;x.fillStyle='#cfe9ff';x.font='11px sans-serif';x.fillText(String(r),px+8,py+4);}}
+function arcs(s){var c=C.cArc,x=c.x,W=c.w,H=c.h;x.clearRect(0,0,W,H);var n=3,cw=Math.min(W*.18,H*1.5),gap=(W*.55-n*cw)/(n+1);
+ for(var r=1;r<=3;r++){var cx=gap*r+cw*(r-.5),cy=H-18,R0=Math.min(cw*.5,H-34),l=S(Q.load,r,tick)/100,w=S(Q.warn,r,tick);
+  x.lineWidth=8;x.strokeStyle='#0f2f5c';x.beginPath();x.arc(cx,cy,R0,Math.PI,0);x.stroke();x.strokeStyle=w?'#ffe14d':(r===sel?'#e6f6ff':'#4fb6ff');x.beginPath();x.arc(cx,cy,R0,Math.PI,Math.PI+l*Math.PI);x.stroke();
+  x.lineWidth=1;x.fillStyle='#fff';x.font='14px sans-serif';x.textAlign='center';x.fillText(Math.round(l*100)+'%',cx,cy-6);x.fillStyle='#7cc8ff';x.font='10px sans-serif';x.fillText('Reactor '+r,cx,cy+14);}
+ // ripple waves on the right
+ var x0=W*.58,w2=W*.4;x.textAlign='left';for(var k=0;k<3;k++){x.strokeStyle=['#4fb6ff','#5dff9a','#ff9d3a'][k];x.lineWidth=1.2;x.beginPath();
+  for(var i=0;i<=120;i++){var px=x0+w2*i/120,a=S(Q.load,k+1,tick)/100,py=20+k*(H-34)/3+(H-34)/6+Math.sin(i*.18+s*(.8+k*.15))*a*(H/10)*Math.sin(i/120*Math.PI);x[i?'lineTo':'moveTo'](px,py);}x.stroke();}}
+function spark(){var c=C.spark,x=c.x,W=c.w,H=c.h,h=hist[sel];x.clearRect(0,0,W,H);x.strokeStyle='#123c6b';x.strokeRect(.5,.5,W-1,H-1);x.strokeStyle='#4fb6ff';x.beginPath();
+ h.forEach(function(v,i){var px=W*i/119,py=H-2-(v-50)/50*(H-4);x[i?'lineTo':'moveTo'](px,py);});x.stroke();}
+var last=0;function frame(now){requestAnimationFrame(frame);if(document.hidden||now-last<33)return;last=now;var s=(now-t0)/1000;tick=Math.floor(s*10);ring(s);map(s);sph(s);arcs(s);}
+setInterval(function(){tick=Math.floor((performance.now()-t0)/100);for(var r=1;r<=3;r++){hist[r].push(S(Q.load,r,tick));if(hist[r].length>120)hist[r].shift();}ui();spark();},1000);
+$('arcs').onclick=function(e){var r=e.target.getBoundingClientRect(),f=(e.clientX-r.left)/r.width;if(f<.55)pick(Math.min(3,Math.max(1,Math.ceil(f/.55*3))),'gauge');};
+addEventListener('resize',function(){size();});
+addEventListener('load',function(){if(window.VoiceCover)VoiceCover.line=line;});
+if(window.DebugCover)DebugCover.state('bridgeReactors',function(){var st={};SYS.forEach(function(n,i){st[n]=S(Q.standby,i+1,tick)?'Standby':'Nominal';});var lw=[];for(var j=1;j<=12;j++)if(S(Q.light,j,tick))lw.push(j);
+ return {shipScreen:{screen:'bridge-reactors',tick:tick,selected:sel,reactors:[R(1),R(2),R(3)],outputMW:S(Q.out,0,tick),warningLights:lw,subsystems:st,voiceLine:line(),core:'ada/src/uim-ship.ads'}};});
+size();ui();requestAnimationFrame(frame);
+document.addEventListener('uim-lang',function(){ui();});
+})();
+</script>
+<script src="../vendor/voice-cover.js?v=1.14.0" data-mode="announce" data-langs="en,de,es,fr"></script>
+</body></html>

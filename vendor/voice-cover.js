@@ -7,7 +7,11 @@
 (function(){
   var s=document.currentScript, n=+(s&&s.dataset.callers||2);
   var synth=window.speechSynthesis;
-  var muted=/[?&]voice=off/.test(location.search)||localStorage.getItem('vc-muted')==='1';
+  // data-mode="announce": no call, no tap overlay. The page says short status lines
+  // with VoiceCover.say(englishLine); the Voice button switches them on (off at first,
+  // because browsers only allow speech after a tap) and then says VoiceCover.line().
+  var announce=!!(s&&s.dataset.mode==='announce');
+  var muted=/[?&]voice=off/.test(location.search)||(announce?localStorage.getItem('vc-announce')!=='1':localStorage.getItem('vc-muted')==='1');
   var plan=[], order=[], speaking=-1, unlocked=false, cur=null, lit=null;
   var D=window.DebugCover||{log:function(){},state:function(){}};
   function ev(type,d){D.log('voice:'+type,d);}
@@ -54,6 +58,25 @@
   var supported=(s&&s.dataset.langs||'en').split(','), lang='en';
   try{var ul=localStorage.getItem('uim-lang');var q=(location.search.match(/[?&]lang=(\w+)/)||[])[1];ul=q||ul;if(ul&&supported.indexOf(ul)>=0&&TAGS[ul])lang=ul;}catch(e){}
   ev('lang',{lang:lang,supported:supported});
+  if(announce){
+    window.VoiceCover.say=function(en,key){
+      if(muted)return false;
+      var t=lang!=='en'&&window.UIM?UIM.t(en):en;
+      if(synth.speaking||synth.pending)synth.cancel();
+      var u=new SpeechSynthesisUtterance(spell(t)),v=pick(0);
+      if(v)u.voice=v;u.lang=TAGS[lang]||lang;u.rate=0.95;u.pitch=1;
+      var vn=v?v.name:'(default)';
+      plan.push({speaker:0,key:key||'line',line:t,voice:vn,voiceLang:v?v.lang:null,pitch:1,rate:u.rate});if(plan.length>40)plan.shift();
+      u.onstart=function(){unlocked=true;cur={voice:vn,line:t};ev('speak-start',{key:key||'line',voice:vn,line:t});};
+      u.onend=function(){cur=null;ev('speak-end',{key:key||'line'});};
+      u.onerror=function(e){cur=null;ev('speak-error',{key:key||'line',error:e.error});};
+      synth.speak(u);return true;};
+    var flip=function(){muted=!muted;try{localStorage.setItem('vc-announce',muted?'0':'1');}catch(e){}ev('mute',{muted:muted});
+      synth.cancel();label();if(!muted&&window.VoiceCover.line){var l=window.VoiceCover.line();if(l)window.VoiceCover.say(l,'current');}};
+    btn.onclick=function(e){e.stopPropagation();flip();};
+    addEventListener('keydown',function(e){if((e.key==='v'||e.key==='V')&&!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))flip();});
+    addEventListener('beforeunload',function(){synth.cancel();});
+    return;}
   var started=false, queued=0, ended=false;
 
   // Voices: only the selected language's own system voices.

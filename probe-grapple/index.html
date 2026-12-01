@@ -1,0 +1,159 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script src="../vendor/uim-core.js?v=1.14.0"></script><script src="../vendor/lang.js?v=1.14.0"></script><title>Probe Grapple</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#000510;color:#bfe3ff;font:12px/1.35 "Arial Narrow",Arial,sans-serif;letter-spacing:.05em;overflow:hidden}
+#app{position:absolute;top:28px;left:0;right:0;bottom:0;display:grid;grid-template-columns:210px 1fr 210px;grid-template-rows:auto 1fr;gap:10px;padding:10px 10px 46px}
+.pn{border:1px solid #1d5fae;background:linear-gradient(#021433,#010a1e);box-shadow:inset 0 0 18px #0a3d8a55,0 0 8px #0b4fb055;padding:10px;min-width:0}
+.pn h4{margin:0 0 8px;font-size:11px;letter-spacing:.18em;color:#7cc8ff;font-weight:normal}
+#tl,#tr{display:flex;flex-direction:column;gap:6px}
+.btn{background:#062a5a;border:1px solid #4fa8ff;color:#e9f6ff;font:13px "Arial Narrow",Arial,sans-serif;letter-spacing:.08em;padding:6px 10px;min-height:36px;cursor:pointer}
+.btn:hover{background:#0b3c7c}.btn.hot{background:#0d5a2c;border-color:#5dff9a;animation:hot 2.4s ease-in-out infinite}
+@keyframes hot{50%{box-shadow:0 0 12px #5dff9a}}
+.row{display:flex;justify-content:space-between;gap:8px}.row b{color:#fff;font-weight:normal}
+#track{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 10px}
+#obar{position:relative;width:min(520px,100%);height:12px;background:#ff8a1e;box-shadow:0 0 10px #ff8a1e99}
+#omark{position:absolute;top:-4px;width:18px;height:18px;border:2px solid #fff;background:#04122c;left:0;transition:left .3s linear}
+#olab{color:#ffb66b;font-size:13px;letter-spacing:.12em}
+#pos{color:#5dff9a;font:12px/1.4 monospace;text-align:left}
+#phase{color:#fff;font-size:14px;letter-spacing:.2em;text-shadow:0 0 8px #4fb6ff}
+#phase.done{color:#5dff9a;text-shadow:0 0 10px #5dff9a}
+#view{position:relative;min-height:0;border:1px solid #1d5fae;background:#01081c;overflow:hidden}
+#cv{position:absolute;inset:0;width:100%;height:100%;filter:blur(.4px)}
+.tb{position:absolute;bottom:10px;border:1px solid #4fa8ff;background:rgba(1,10,30,.86);padding:6px 8px;font:12px/1.5 monospace}
+#tA{left:10px}#tB{right:10px}
+.tb table{border-collapse:collapse}.tb th{color:#7cc8ff;font-weight:normal;text-align:left;padding:0 10px 2px 0;letter-spacing:.1em}
+.tb td{padding:0 10px 0 0;color:#dff1ff;white-space:nowrap}.tb td.d{color:#ff9d3a}
+#lp,#rp{display:flex;flex-direction:column;gap:8px}
+#tl{grid-column:1;grid-row:1}#track{grid-column:2;grid-row:1}#tr{grid-column:3;grid-row:1}#lp{grid-column:1;grid-row:2}#view{grid-column:2;grid-row:2}#rp{grid-column:3;grid-row:2}#tbl{display:none}
+.ring{display:block;width:120px;height:120px;margin:4px auto}
+.hk{display:grid;grid-template-columns:auto 1fr 38px;gap:6px;align-items:center;margin:3px 0}
+.hk i{display:block;height:7px;background:#123c6b;position:relative}.hk i span{position:absolute;left:0;top:0;bottom:0;background:#4fb6ff;transition:width .4s}
+.hk em{font-style:normal;text-align:right;color:#fff}
+#done{position:absolute;left:50%;top:22%;transform:translate(-50%,-50%);display:none;border:2px solid #5dff9a;background:rgba(0,30,12,.82);color:#cfffe0;padding:12px 20px;text-align:center;letter-spacing:.16em;font-size:16px;box-shadow:0 0 20px #5dff9a88}
+#done.on{display:block}#done small{display:block;font-size:11px;letter-spacing:.08em;margin-top:6px;color:#9fe8b8}
+@media (max-width:600px){
+ html,body{overflow:auto;height:auto}
+ #app{position:relative;top:auto;margin-top:28px;grid-template-columns:1fr 1fr;grid-template-rows:none;padding:8px 8px 60px;gap:8px}
+ #track{grid-column:1/3;grid-row:1}
+ #view{grid-column:1/3;grid-row:2;height:440px}
+ #tbl{grid-column:1/3;grid-row:3;display:flex!important;flex-direction:column;gap:8px}
+ .tb{position:static;font-size:11.5px}.tb th,.tb td{padding-right:7px}
+ #tl{grid-column:1;grid-row:4}#tr{grid-column:2;grid-row:4}
+ #lp{grid-column:1;grid-row:5}#rp{grid-column:2;grid-row:5}
+ .ring{width:96px;height:96px}
+ .btn{min-height:44px}
+ #pos{font-size:11px}
+}
+</style><script src="../vendor/debug-cover.js?v=1.14.0"></script><script src="../vendor/top-bar.js?v=1.14.0"></script>
+</head><body>
+<div id="app">
+ <div class="pn" id="tl"><h4>GRAPPLE CONTROL</h4>
+  <button class="btn" id="bPause">Pause</button>
+  <button class="btn" id="bRestart">Restart</button>
+  <div class="row"><span>Mode</span><b>Automatic</b></div>
+ </div>
+ <div class="pn" id="track">
+  <div id="olab">[ NEW TRACK / ID 2410 ]</div>
+  <div id="obar"><div id="omark"></div></div>
+  <div id="pos"><div id="px"></div><div id="py"></div><div id="pz"></div></div>
+  <div id="phase"></div>
+ </div>
+ <div class="pn" id="tr"><h4>TRACKING</h4>
+  <div class="row"><span>Elapsed</span><b id="el"></b></div>
+  <div class="row"><span>Grapple lines</span><b>6</b></div>
+  <div class="row"><span>Target</span><b>Probe</b></div>
+  <div class="row"><span>Hold distance</span><b>5.00 m</b></div>
+ </div>
+ <div class="pn" id="lp"><h4>HOOK LOAD</h4><svg class="ring" id="r1" viewBox="0 0 120 120"></svg><div id="hooks"></div></div>
+ <div id="view"><canvas id="cv"></canvas>
+  <div id="done">CAPTURE CONFIRMED<small>Probe held · grapples locked</small></div>
+ </div>
+ <div id="tbl"></div>
+ <div class="pn" id="rp"><h4>MOTOR SUPPLY</h4><svg class="ring" id="r2" viewBox="0 0 120 120"></svg>
+  <div class="row"><span>Supply voltage</span><b id="sv"></b></div>
+  <div class="row"><span>Support frame</span><b id="sf"></b></div>
+  <div class="row"><span>Winch motors</span><b id="wm"></b></div>
+ </div>
+</div>
+<script>
+(function(){
+// Distances, sky positions, hook loads, motor supply and capture come from
+// the Ada core: ada/src/uim-ship.ads (UIM.ship). This script only draws them.
+var Q={dist:10,ra:11,dec:12,load:13,supply:14,cap:15,total:16,ext:17};
+var S=function(q,a,b){return UIM.ship(q,a,b);};
+var $=function(i){return document.getElementById(i);};
+var tick=0,paused=false,said={},TOTAL=S(Q.total,0,0)||600,START=[];
+for(var u=1;u<=6;u++)START[u]=S(Q.dist,u,0);
+var log=function(t,d){if(window.DebugCover)DebugCover.log(t,d);};
+var phone=matchMedia('(max-width:600px)').matches;
+// tables: on desktop they sit inside the view, on phones below it
+['tA','tB'].forEach(function(id,k){var d=document.createElement('div');d.className='tb';d.id=id;
+ d.innerHTML='<table><thead><tr><th>UNIT</th><th>DISTANCE</th><th>RA</th><th>DEC</th></tr></thead><tbody></tbody></table>';
+ var tb=d.querySelector('tbody');for(var i=1;i<=3;i++){var r=document.createElement('tr');r.innerHTML='<td></td><td class="d"></td><td></td><td></td>';r.cells[0].textContent=String(k*3+i);tb.appendChild(r);}
+ (phone?$('tbl'):$('view')).appendChild(d);});
+var hooks=$('hooks');for(var h=1;h<=6;h++){var e=document.createElement('div');e.className='hk';e.innerHTML='<span></span><i><span></span></i><em></em>';e.firstChild.textContent='Hook '+h;hooks.appendChild(e);}
+function ringSvg(el,pct,col,label){el.innerHTML='<circle cx="60" cy="60" r="48" fill="none" stroke="#0f2f5c" stroke-width="10"/><circle cx="60" cy="60" r="48" fill="none" stroke="'+col+'" stroke-width="10" stroke-dasharray="'+(pct*3.016).toFixed(1)+' 302" transform="rotate(-90 60 60)"/><circle cx="60" cy="60" r="36" fill="none" stroke="#1d5fae" stroke-width="1"/><text x="60" y="66" text-anchor="middle" fill="#fff" font-size="20"></text>';el.querySelector('text').textContent=pct+'%';}
+function m(v){return (v/100).toFixed(2);}
+function ra(v){var hh=Math.floor(v/360000),mm=Math.floor(v%360000/6000),ss=(v%6000)/100;return (hh<10?'0':'')+hh+'h '+(mm<10?'0':'')+mm+'m '+(ss<10?'0':'')+ss.toFixed(2)+' s';}
+function dec(v){var d=Math.floor(v/3600),mi=Math.floor(v%3600/60),s=v%60;return d+'°'+(mi<10?'0':'')+mi+"'"+(s<10?'0':'')+s+'"';}
+function phase(){if(S(Q.cap,0,tick))return 'done';return S(Q.ext,0,tick)<1000?'extend':'reel';}
+function avg(){var a=0;for(var u=1;u<=6;u++)a+=S(Q.dist,u,tick);return a/6;}
+function line(){var p=phase();if(p==='done')return 'Probe captured. Grapples locked.';if(p==='extend')return 'New track. Grapple lines extending.';return 'Reeling in. Distance '+Math.round(avg()/100)+' metres.';}
+function say(key){if(said[key])return;said[key]=1;if(window.VoiceCover&&VoiceCover.say)VoiceCover.say(line(),key);}
+function ui(){var p=phase();
+ ['tA','tB'].forEach(function(id,k){var rows=$(id).querySelectorAll('tbody tr');for(var i=0;i<3;i++){var u=k*3+i+1,c=rows[i].cells;c[1].textContent=m(S(Q.dist,u,tick));c[2].textContent=ra(S(Q.ra,u,tick));c[3].textContent=dec(S(Q.dec,u,tick));}});
+ var z=avg();$('px').textContent='X: start position = 0.0000 (local X: '+(0.0012*(1-z/START[1])).toFixed(4)+')';
+ $('py').textContent='Y: start position = 0.0000 (local Y: '+(0.0031*(1-z/START[1])).toFixed(4)+')';
+ $('pz').textContent='Z: start position = '+m(START[1])+' (local Z: '+m(z)+')';
+ $('omark').style.left='calc('+(Math.min(1,tick/TOTAL)*100).toFixed(1)+'% - 9px)';
+ var ph=$('phase');ph.textContent=p==='done'?'CAPTURE CONFIRMED':p==='extend'?'GRAPPLE LINES EXTENDING':'REELING IN';ph.className=p==='done'?'done':'';
+ var sec=Math.floor(Math.min(tick,TOTAL)/10);$('el').textContent=('0'+Math.floor(sec/60)).slice(-2)+':'+('0'+sec%60).slice(-2);
+ var L=S(Q.load,0,tick);ringSvg($('r1'),L,p==='done'?'#5dff9a':'#4fb6ff');
+ var hk=hooks.children;for(var h=1;h<=6;h++){var v=S(Q.load,h,tick);hk[h-1].querySelector('i span').style.width=v+'%';hk[h-1].querySelector('em').textContent=v+'%';}
+ var su=S(Q.supply,0,tick);ringSvg($('r2'),su,su<88?'#ffb14d':'#4fb6ff');
+ $('sv').textContent=(380+su*0.4).toFixed(1)+' V';$('sf').textContent=(p==='done'?'Locked':'Free');$('wm').textContent=p==='reel'?'Running':p==='done'?'Holding':'Ready';
+ $('done').classList.toggle('on',p==='done');$('bRestart').classList.toggle('hot',p==='done');
+ $('bPause').textContent=paused?'Resume':'Pause';$('bPause').disabled=p==='done';
+ if(p==='extend')say('extend');if(p==='reel')say('reel');if(p==='done'){if(!said.done)log('capture-confirmed',{tick:tick});say('done');}}
+// canvas ----------------------------------------------------------
+var cv=$('cv'),x=cv.getContext('2d'),W,H,stars=[];
+function size(){var r=$('view').getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;x.setTransform(d,0,0,d,0,0);
+ stars=[];var sd=5;for(var i=0;i<W*H/2200;i++){sd=(sd*16807)%2147483647;var a=sd/2147483647;sd=(sd*16807)%2147483647;var b=sd/2147483647;sd=(sd*16807)%2147483647;stars.push([a*W,b*H,(sd%100)/100]);}draw();}
+function draw(){var p=phase(),ext=S(Q.ext,0,tick)/1000,z=avg(),fr=(z-500)/(START[1]-500);
+ var g=x.createRadialGradient(W/2,H*.45,10,W/2,H*.45,Math.max(W,H)*.7);g.addColorStop(0,'#06205a');g.addColorStop(1,'#010616');x.fillStyle=g;x.fillRect(0,0,W,H);
+ stars.forEach(function(s){x.fillStyle='rgba(200,230,255,'+(.25+.6*s[2])+')';var yy=(s[1]+tick*.05*s[2])%H;x.fillRect(s[0],yy,1.2,1.2);});
+ // faint crosshairs
+ x.strokeStyle='rgba(120,190,255,.18)';x.lineWidth=1;x.beginPath();x.moveTo(W/2,0);x.lineTo(W/2,H);x.moveTo(0,H*.45);x.lineTo(W,H*.45);x.stroke();
+ [.12,.24,.36].forEach(function(r){x.beginPath();x.arc(W/2,H*.45,Math.min(W,H)*r,0,7);x.stroke();});
+ // range scale along the top
+ var sx0=W*.12,sx1=W*.88,y0=22;x.strokeStyle='rgba(150,210,255,.6)';x.fillStyle='rgba(180,220,255,.8)';x.font='10px monospace';x.textAlign='center';
+ for(var i=0;i<=20;i++){var tx=sx0+(sx1-sx0)*i/20;x.beginPath();x.moveTo(tx,y0);x.lineTo(tx,y0+(i%5?5:10));x.stroke();if(i%5===0)x.fillText(String(i*50),tx,y0+22);}
+ x.fillText('m',sx1+14,y0+22);
+ var mk=sx0+(sx1-sx0)*Math.min(1,z/100000);x.fillStyle='#ff9d3a';x.beginPath();x.moveTo(mk,y0-2);x.lineTo(mk-5,y0-10);x.lineTo(mk+5,y0-10);x.fill();
+ // probe: far and small, then closer and larger
+ var py=H*.2+(1-fr)*H*.36,pr=Math.min(W,H)*(.025+(1-fr)*.07),pxx=W/2+Math.sin(tick/90)*W*.01*fr;
+ var done=p==='done',lc=done?'#5dff9a':'#eaf6ff';
+ x.strokeStyle=done?'#5dff9a':'#bfe6ff';x.lineWidth=1.3;x.beginPath();for(var k=0;k<8;k++){var an=k/8*Math.PI*2+Math.PI/8;x[k?'lineTo':'moveTo'](pxx+Math.cos(an)*pr,py+Math.sin(an)*pr);}x.closePath();x.stroke();
+ x.beginPath();x.arc(pxx,py,pr*.45,0,7);x.stroke();x.beginPath();x.moveTo(pxx,py-pr);x.lineTo(pxx,py-pr*1.9);x.moveTo(pxx-pr*1.6,py);x.lineTo(pxx-pr,py);x.moveTo(pxx+pr,py);x.lineTo(pxx+pr*1.6,py);x.stroke();
+ x.strokeRect(pxx-pr*2.6,py-pr*.25,pr*1,pr*.5);x.strokeRect(pxx+pr*1.6,py-pr*.25,pr*1,pr*.5);
+ // six grapple lines from the bottom centre
+ x.strokeStyle=lc;x.lineWidth=1.2;x.shadowColor=lc;x.shadowBlur=6;
+ for(var u=0;u<6;u++){var bx=W/2+(u-2.5)*Math.min(18,W*.02),by=H-4,an2=Math.PI*(.15+u*.14),hx=pxx-Math.cos(an2)*pr*1.05,hy=py+Math.sin(an2)*pr*1.05;
+  var ex=bx+(hx-bx)*ext,ey=by+(hy-by)*ext;x.beginPath();x.moveTo(bx,by);x.lineTo(ex,ey);x.stroke();x.fillStyle=lc;x.fillRect(ex-2,ey-2,4,4);}
+ x.shadowBlur=0;
+ if(p!=='done'){x.strokeStyle='rgba(255,157,58,.7)';var b=pr*2.9;x.strokeRect(pxx-b,py-b,b*2,b*2);x.fillStyle='#ffb66b';x.textAlign='left';x.fillText('ID 2410',pxx+b+4,py-b+10);}
+}
+function step(){if(!paused&&tick<TOTAL+5){tick++;}if(!document.hidden){draw();}if(tick%3===0)ui();}
+$('bPause').onclick=function(){paused=!paused;log(paused?'pause':'resume',{tick:tick});ui();};
+$('bRestart').onclick=function(){tick=0;paused=false;said={};log('restart',{});ui();draw();};
+addEventListener('resize',function(){size();});
+addEventListener('load',function(){if(window.VoiceCover)VoiceCover.line=line;});
+if(window.DebugCover)DebugCover.state('probeGrapple',function(){var d=[];for(var u=1;u<=6;u++)d.push({unit:u,distance:S(Q.dist,u,tick)/100,ra:ra(S(Q.ra,u,tick)),dec:dec(S(Q.dec,u,tick)),hookLoad:S(Q.load,u,tick)});
+ return {shipScreen:{screen:'probe-grapple',tick:tick,captureTick:TOTAL,phase:phase(),paused:paused,extendPermille:S(Q.ext,0,tick),motorSupply:S(Q.supply,0,tick),units:d,voiceLine:line(),core:'ada/src/uim-ship.ads'}};});
+size();ui();setInterval(step,100);  // 10 ticks a second: 60 s to capture
+document.addEventListener('visibilitychange',function(){if(!document.hidden){draw();ui();}});
+document.addEventListener('uim-lang',function(){ui();draw();});
+})();
+</script>
+<script src="../vendor/voice-cover.js?v=1.14.0" data-mode="announce" data-langs="en,de,es,fr"></script>
+</body></html>

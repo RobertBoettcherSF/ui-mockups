@@ -10,7 +10,8 @@
 - [License](#license)
 - [Details](#details)
 - [Desktop OS mockups](#desktop-os-mockups)
-- [Languages (v1.13.5)](#languages-v1135)
+- [Ship screens (v1.14.0)](#ship-screens-v1140)
+- [Languages (v1.14.0)](#languages-v1140)
 
 ## How it works
 
@@ -51,6 +52,9 @@ Every screen follows the selected flag: language, and wherever a map, coast, clo
 | [<img src="coastal-monitor/preview.png" width="240">](coastal-monitor/preview.png) | [`coastal-monitor`](coastal-monitor/index.html) | Retro coastal monitoring terminal with camera views |
 | [<img src="cockpit-flight-display/preview.png" width="240">](cockpit-flight-display/preview.png) | [`cockpit-flight-display`](cockpit-flight-display/index.html) | Twin-screen spacecraft cockpit flight display |
 | [<img src="craft-schematic-display/preview.png" width="240">](craft-schematic-display/preview.png) | [`craft-schematic-display`](craft-schematic-display/index.html) | Interactive spacecraft subsystem schematic |
+| [<img src="deck-camera/preview.png" width="240">](deck-camera/preview.png) | [`deck-camera`](deck-camera/index.html) | Deck security camera with switchable console view |
+| [<img src="probe-grapple/preview.png" width="240">](probe-grapple/preview.png) | [`probe-grapple`](probe-grapple/index.html) | Probe capture with six grapple lines and live tracking |
+| [<img src="bridge-reactors/preview.png" width="240">](bridge-reactors/preview.png) | [`bridge-reactors`](bridge-reactors/index.html) | Bridge wall display with reactor cores and status |
 
 ## How to open
 
@@ -62,10 +66,11 @@ Each of these mockups also shows a small hint in its bottom-right corner.
 - `drone-console`, `aether-os`: `?speed=50` speeds up the simulated flight.
 - `self-organizing-system`: press **M** to switch between code and blueprint mode; `?mode=a` (code) or `?mode=b` (blueprint) forces a mode.
 - `craft-schematic-display`: **Space** or click a part to highlight a subsystem.
+- `deck-camera`: **← / →** (or Prev / Next) change deck; Switch view toggles full feed and console frame.
 - `verdant-os`, `aether-os`: type commands in the terminal and press **Enter**.
 - `secure-video-call`, `conference-grid`, `secure-comms-portal`, `global-ops-hub`: voice cover via the browser's built-in speech (Web Speech API). All four speak the selected language (🇩🇪 de-DE, 🇬🇧 en-GB with en-US only as a fallback voice, 🇪🇸 es-ES, 🇫🇷 fr-FR), using only that language's own system voices. Flow: a translated **Tap to hear** overlay → after the tap it turns into a pulsing **Connecting…** (further taps are ignored) → it disappears as soon as speech starts and speaker A is highlighted from the first word → at the end a red **Call ended** → a **Repeat?** dialog (Rejoin, or “Repeat the call?” on screens without their own end screen). Toggle with the bottom-left button or **V**; `?voice=off` disables it; the choice is remembered. Participants are shown as initial + surname (M. Venn, T. Ekker …) with gender-neutral roles in every language, so any voice fits.
 - **Voice language policy:** whenever a voice feature is added or changed, add the matching voice samples for every supported gallery language (currently DE, EN, ES, FR). Rollout happens one backlog item at a time. Keys and variables stay English internally; only display/spoken strings are translated.
-- **Every mockup**: red **Debug** button and a bright version stamp (e.g. `v1.13.5`) in the top-right corner; Debug sits bottom-left (next to Voice on call screens), so screenshots show the build. Debug asks for a short note (required) and downloads `debug-<mockup>-v<version>-<time>.json` with app version, URL and params, browser, screen size and the last 500 interaction events (clicks with target, keys, wheel, inputs, resize, visibility, focus, JS errors). On the four voice screens it also includes voice state, the speaker→line→voice plan, speaker changes and a `sync` block (speaker, voice, line, highlighted tile, match). Nothing personal beyond your note — send the file in the chat. In `conference-grid` the SPEAKING tile follows whichever caller is talking. Each caller has a named voice style (neutral / warm / energetic / calm, fixed rate and pitch); when a language has only one system voice, a voice of the other gender may be borrowed from another locale while the text stays in the selected language. Callers speak three rounds (intro and replies, more lines, goodbyes), then the call ends: SPEAKING clears and the Call ended screen shows (Rejoin restarts it).
+- **Every mockup**: red **Debug** button and a bright version stamp (e.g. `v1.14.0`) in the top-right corner; Debug sits bottom-left (next to Voice on call screens), so screenshots show the build. Debug asks for a short note (required) and downloads `debug-<mockup>-v<version>-<time>.json` with app version, URL and params, browser, screen size and the last 500 interaction events (clicks with target, keys, wheel, inputs, resize, visibility, focus, JS errors). On the four voice screens it also includes voice state, the speaker→line→voice plan, speaker changes and a `sync` block (speaker, voice, line, highlighted tile, match). Nothing personal beyond your note — send the file in the chat. In `conference-grid` the SPEAKING tile follows whichever caller is talking. Each caller has a named voice style (neutral / warm / energetic / calm, fixed rate and pitch); when a language has only one system voice, a voice of the other gender may be borrowed from another locale while the text stays in the selected language. Callers speak three rounds (intro and replies, more lines, goodbyes), then the call ends: SPEAKING clears and the Call ended screen shows (Rejoin restarts it).
 - **Updates**: each page checks `version.txt` on load; if a newer build is online, a green **Reload** button appears under the version stamp.
 
 ### Map data attributions
@@ -321,7 +326,17 @@ A generic two-screen flight display with glowing cyan line graphics on dark navy
 
 A generic blueprint-style portrait display: a top-down wireframe schematic of an original small spacecraft design on a navy grid inside a bright cyan frame, with fuel cell and power bus panels below. Subsystems highlight in turn. Click a part or press Space to select one. All labels are generic.
 
-## Languages (v1.13.5)
+## Ship screens (v1.14.0)
+
+Three generic spaceship screens in electric blue on near-black. No film names, logos or insignia; all names and readings are invented.
+
+- **deck-camera**: a CCTV-style feed of six decks (hangar, cargo hold, engineering, crew quarters, medical bay, observation) drawn on a canvas with scanlines, grain and a slight blur. Top right: deck N/53, pressure (kPa), oxygen (%), gravity (g), radiation (mR). Bottom bar: [Options] [Prev] [Next] [Switch view] [Exit]. The hangar deck (8) is open to space: 0 kPa, red alarm tint and banner. Switch view puts the feed in a console frame with gauge tiles, zoom buttons, a deck-lights switch and a zoom dial. Options: scanlines on/off, change deck every 12 s. Exit closes the feed (Reconnect brings it back).
+- **probe-grapple**: a new-track box (ID 2410, start/local X/Y/Z), a range scale, six grapple lines that extend from the bottom centre (12 s) and then reel a probe in (48 s); two tables (units 1–3, 4–6) with distance, right ascension and declination that count down live; hook load and motor supply rings. Ends in **CAPTURE CONFIRMED**; Pause/Resume and Restart.
+- **bridge-reactors**: wall display with a pulsing primary-core ring and total output, a 10-row subsystem grid (Nominal/Standby), a trajectory cluster map, a rotating reactor-core wireframe, load arcs with ripple waves and a column of 12 alert lights (one at a time turns to warning). Click a reactor (buttons or the load arcs) for temperature, coolant flow, load and status. Crew strip with neutral roles (Duty Officer, Engineer on watch).
+
+All numbers on these screens come from the Ada core (`ada/src/uim-ship.ads`, `UIM.ship(query, a, b)`); the pages only draw them. Voice: the Voice button (off at first, because browsers only allow speech after a tap) speaks a short status line in the flag's language, e.g. "Deck 8, pressure zero. Alarm: no pressure." / "Pont 8, pression nulle …", and new events (deck change, capture, reactor warning) are announced while it is on. The Debug report has a `shipScreen` block with the current state.
+
+## Languages (v1.14.0)
 
 Pick a flag in the gallery (or add `?lang=de|es|fr|en` to any page). Every
 screen then shows its texts, numbers (`1.234,5`), 24 h clock, units and map

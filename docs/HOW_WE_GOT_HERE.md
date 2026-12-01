@@ -178,3 +178,10 @@ gallery) are unchanged.
 - Viewport meta on every page; mobile checks now run in phone emulation (390x844, dpr 3, mobile, touch).
 - Phone top bar: arrow-only gallery link, short screen names in the dropdown, voice button with icon + translated label and a 44 px tall tap area.
 - national/continental ops centre animations about 25% slower.
+
+## v1.14.0: three ship screens
+- New `deck-camera`, `probe-grapple`, `bridge-reactors` (generic, inspired by film stills Robert sent; no names or insignia).
+- New Ada package `UIM.Ship` (`ada/src/uim-ship.ads/.adb`): deck readings and the vacuum alarm, grapple distances/RA/DEC/hook load/motor supply/capture, reactor temperature/flow/load/output, alert lights and subsystem standby. One C entry `uim_ship (Query, A, B)`; `UIM.ship()` in lang.js.
+- `voice-cover.js` has an announce mode (`data-mode="announce"`): no call and no overlay; the Voice button switches short status lines on and says the current one.
+- Debug sits next to the voice button in every language (it looked for the English word "Voice" before, so in DE/ES/FR it could overlap).
+- Calm pace: deck grain 8 frames/s, readings once a second; grapple capture takes 60 s; reactor ring pulse 4 s.

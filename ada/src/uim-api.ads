@@ -33,6 +33,10 @@ package UIM.API is
    function Zone (Lang : Integer; Y, Mo, D, H : Integer) return Integer
      with Export, Convention => C, External_Name => "uim_zone";
 
+   --  Numbers for the ship screens (UIM.Ship.Value): Query, A, B.
+   function Ship (Query, A, B : Integer) return Integer
+     with Export, Convention => C, External_Name => "uim_ship";
+
    --  Version of this core, e.g. "1.12.0".
    function Version return Integer
      with Export, Convention => C, External_Name => "uim_version";
