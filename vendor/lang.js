@@ -1,4 +1,4 @@
-/* Language layer for every page (v1.14.0).
+/* Language layer for every page (v1.15.0).
    All texts, number formats, units and places come from the Ada core
    (ada/src, compiled to WebAssembly and embedded in vendor/uim-core.js).
    This file only moves text between the page and the core:
@@ -7,7 +7,7 @@
      - sends every visible text, title, placeholder, tooltip and canvas text
        through the core and shows what comes back
    API:  UIM.lang, UIM.t(text), UIM.num(text), UIM.qty(text, unit),
-         UIM.place(), UIM.ship(q, a, b), UIM.setLang(code), UIM.version, UIM.ok, UIM.error
+         UIM.place(), UIM.ship(q, a, b), UIM.crisis(q, a, b), UIM.setLang(code), UIM.version, UIM.ok, UIM.error
    Load order in <head>: uim-core.js, lang.js, then the page's own scripts. */
 (function () {
   var CODES = ['en', 'de', 'es', 'fr'];
@@ -70,6 +70,8 @@
     place: place,
     // Numbers for the ship screens, from Ada (ada/src/uim-ship.ads): UIM.ship(query, a, b).
     ship: function (q, a, b) { return core && core.uim_ship ? core.uim_ship(q | 0, a | 0, b | 0) : 0; },
+    // Numbers for the situation room, from Ada (ada/src/uim-crisis.ads): UIM.crisis(query, a, b).
+    crisis: function (q, a, b) { return core && core.uim_crisis ? core.uim_crisis(q | 0, a | 0, b | 0) : 0; },
     // Clock in the flag's time zone, e.g. "15:04 GMT" / "16:04 CET" (zone and labels from the Ada core).
     // Zone label and offset at instant d, from the Ada core (EU DST rule, per-language labels).
     zinfo: function (d) {

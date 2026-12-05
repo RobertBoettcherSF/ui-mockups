@@ -15,7 +15,7 @@
     "craft-schematic-display", "deck-camera", "drone-console",
     "farm-weather-console", "field-data-viewer", "global-ops-hub",
     "national-ops-centre", "probe-grapple", "public-broadcast-channel", "sdr-console", "secure-comms-portal",
-    "secure-video-call", "self-organizing-system", "verdant-os",
+    "secure-video-call", "self-organizing-system", "situation-room", "verdant-os",
     "voicemail-desktop"
   ];
 
@@ -57,7 +57,7 @@
 
   // Phones: shorter names so the dropdown never truncates.
   var PHONE = window.matchMedia && window.matchMedia("(max-width:600px)").matches;
-  var DROP = ["Centre", "Console", "Display", "System", "Channel", "Desktop", "Portal", "Viewer", "Hub", "Grid", "Call", "Scan", "Air", "Camera", "Grapple", "Reactors"];
+  var DROP = ["Centre", "Console", "Display", "System", "Channel", "Desktop", "Portal", "Viewer", "Hub", "Grid", "Call", "Scan", "Air", "Camera", "Grapple", "Reactors", "Room"];
   function shortName(folder) {
     var full = prettyName(folder).split(" ");
     var kept = full.filter(function (w) { return DROP.indexOf(w) < 0; });

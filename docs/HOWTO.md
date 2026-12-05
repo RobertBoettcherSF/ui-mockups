@@ -1,4 +1,4 @@
-# How to: languages, the Ada core and the maps (v1.14.0)
+# How to: languages, the Ada core and the maps (v1.15.0)
 
 ## Use it
 
@@ -59,6 +59,7 @@ Mockup code can call the core directly:
 | `UIM.t("Battery")` | `"Akku"` in German |
 | `UIM.num("1,234.5")` | `"1.234,5"` (DE/ES), `"1 234,5"` (FR) |
 | `UIM.qty("1,240", "acres")` | `"1,240"` in English, `"502 ha"` otherwise (also `F`, `mi`, `mph`, `ft`) |
+| `UIM.crisis(query, a, b)` | numbers for the situation room from `ada/src/uim-crisis.ads`, e.g. `UIM.crisis(20, 0, 1300)` = alert level at tick 1300 (0 normal, 1 elevated, 2 high) |
 | `UIM.ship(query, a, b)` | numbers for the ship screens from `ada/src/uim-ship.ads`, e.g. `UIM.ship(3, 1, 0)` = deck 1 pressure in 1/10 kPa |
 | `UIM.place()` | `{code, country, capital, home:[lat,lon], center, zoom, tz}` |
 | `UIM.lang`, `UIM.version`, `UIM.ok`, `UIM.error`, `UIM.loadMs`, `UIM.size` | state |
@@ -125,4 +126,4 @@ Chromium at 1600×900 after visible changes.
 ## Version
 
 `version.txt`, `APPV` in `vendor/debug-cover.js`, `Version` in
-`ada/src/uim.ads` and the `?v=` in links must match (currently 1.14.0).
+`ada/src/uim.ads` and the `?v=` in links must match (currently 1.15.0).

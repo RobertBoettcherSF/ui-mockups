@@ -907,3 +907,84 @@ Warning: reactor # load high	Warnung: Reaktor # hohe Last	Aviso: reactor # con c
 All reactors normal	Alle Reaktoren normal	Todos los reactores normales	Tous les réacteurs normaux
 Reactor #: temperature # degrees, load # percent.	Reaktor #: Temperatur # Grad, Last # Prozent.	Reactor #: temperatura # grados, carga # por ciento.	Réacteur # : température # degrés, charge # pour cent.
 Warning. Reactor # load high.	Warnung. Reaktor # hohe Last.	Aviso. Reactor # con carga alta.	Alerte. Réacteur # charge élevée.
+# --- v1.15.0 situation room: gallery
+Civil global crisis monitor wall display (example data)	Wandanzeige eines zivilen globalen Krisenmonitors (Beispieldaten)	Pantalla mural de un monitor civil de crisis global (datos de ejemplo)	Écran mural d'un moniteur civil de crises mondiales (données d'exemple)
+Situation Room	Lagezentrum	Sala de situación	Salle de situation
+# --- situation-room
+Global crisis monitor	Globaler Krisenmonitor	Monitor global de crisis	Moniteur mondial de crises
+Example data · invented scenario	Beispieldaten · erfundenes Szenario	Datos de ejemplo · escenario inventado	Données d'exemple · scénario inventé
+Alert level:	Alarmstufe:	Nivel de alerta:	Niveau d'alerte :
+Normal	Normal	Normal	Normal
+Elevated	Erhöht	Elevado	Élevé
+High	Hoch	Alto	Très élevé
+Summary	Übersicht	Resumen	Résumé
+Active incidents	Aktive Vorfälle	Incidentes activos	Incidents actifs
+Storms	Stürme	Tormentas	Tempêtes
+Earthquakes	Erdbeben	Terremotos	Séismes
+Aftershocks	Nachbeben	Réplicas	Répliques
+Wildfires	Waldbrände	Incendios forestales	Feux de forêt
+Floods	Überschwemmungen	Inundaciones	Inondations
+Grid outages	Stromausfälle	Cortes eléctricos	Pannes de courant
+Shipping delays	Schifffahrtsverzögerungen	Retrasos marítimos	Retards maritimes
+Storm	Sturm	Tormenta	Tempête
+Earthquake	Erdbeben	Terremoto	Séisme
+Aftershock	Nachbeben	Réplica	Réplique
+Wildfire	Waldbrand	Incendio forestal	Feu de forêt
+Flood	Überschwemmung	Inundación	Inondation
+Power grid	Stromnetz	Red eléctrica	Réseau électrique
+Shipping	Schifffahrt	Transporte marítimo	Transport maritime
+North Atlantic	Nordatlantik	Atlántico Norte	Atlantique Nord
+Western Pacific	Westpazifik	Pacífico occidental	Pacifique occidental
+Southern Europe	Südeuropa	Sur de Europa	Sud de l'Europe
+Southern Asia	Südasien	Sur de Asia	Asie du Sud
+North America	Nordamerika	Norteamérica	Amérique du Nord
+Indian Ocean	Indischer Ozean	Océano Índico	Océan Indien
+People affected	Betroffene Menschen	Personas afectadas	Personnes touchées
+Strongest earthquake	Stärkstes Erdbeben	Terremoto más fuerte	Séisme le plus fort
+None	Keines	Ninguno	Aucun
+Infrastructure	Infrastruktur	Infraestructura	Infrastructure
+Grid load	Netzlast	Carga de la red	Charge du réseau
+Storm wind	Sturmwind	Viento de tormenta	Vent de tempête
+Shipping delay	Schifffahrtsverzögerung	Retraso marítimo	Retard maritime
+On watch	Im Dienst	De guardia	De service
+Watch Officer:	Schichtleitung:	Jefatura de guardia:	Responsable de veille :
+Analyst:	Analyse:	Análisis:	Analyse :
+Global overview	Weltüberblick	Panorama mundial	Vue mondiale
+Incident detail	Vorfalldetails	Detalle del incidente	Détail de l'incident
+Type	Typ	Tipo	Type
+Region	Region	Región	Région
+Severity	Schweregrad	Gravedad	Gravité
+People	Betroffene	Personas	Personnes
+Trend	Trend	Tendencia	Tendance
+Low	Gering	Baja	Faible
+Moderate	Mäßig	Moderada	Modérée
+Severe	Schwer	Grave	Grave
+Rising	Steigend	En aumento	En hausse
+Steady	Gleichbleibend	Estable	Stable
+Falling	Fallend	En descenso	En baisse
+Click a marker to see its details.	Marker anklicken, um Details zu sehen.	Haga clic en un marcador para ver los detalles.	Cliquez sur un marqueur pour voir les détails.
+Not active at the moment.	Derzeit nicht aktiv.	No está activo en este momento.	Pas actif pour le moment.
+Satellite scan	Satellitenscan	Escaneo por satélite	Balayage satellite
+Incident index	Vorfallsindex	Índice de incidentes	Indice des incidents
+Incident table	Vorfalltabelle	Tabla de incidentes	Tableau des incidents
+Grid load and seismic activity	Netzlast und seismische Aktivität	Carga de la red y actividad sísmica	Charge du réseau et activité sismique
+Seismic activity	Seismische Aktivität	Actividad sísmica	Activité sismique
+Regional view	Regionalansicht	Vista regional	Vue régionale
+Now	Jetzt	Ahora	Maintenant
+Last 3 minutes	Letzte 3 Minuten	Últimos 3 minutos	3 dernières minutes
+No incidents at the moment.	Derzeit keine Vorfälle.	Ningún incidente en este momento.	Aucun incident pour le moment.
+Alert level normal.	Alarmstufe normal.	Nivel de alerta normal.	Niveau d'alerte normal.
+Alert level elevated.	Alarmstufe erhöht.	Nivel de alerta elevado.	Niveau d'alerte élevé.
+Alert level high.	Alarmstufe hoch.	Nivel de alerta alto.	Niveau d'alerte très élevé.
+# active incidents.	# aktive Vorfälle.	# incidentes activos.	# incidents actifs.
+1 active incident.	1 aktiver Vorfall.	1 incidente activo.	1 incident actif.
+No active incidents.	Keine aktiven Vorfälle.	Ningún incidente activo.	Aucun incident actif.
+# people affected.	# Menschen betroffen.	# personas afectadas.	# personnes touchées.
+Severity low.	Schweregrad gering.	Gravedad baja.	Gravité faible.
+Severity moderate.	Schweregrad mäßig.	Gravedad moderada.	Gravité modérée.
+Severity severe.	Schweregrad schwer.	Gravedad grave.	Gravité grave.
+Trend rising.	Trend steigend.	Tendencia en aumento.	Tendance en hausse.
+Trend steady.	Trend gleichbleibend.	Tendencia estable.	Tendance stable.
+Trend falling.	Trend fallend.	Tendencia en descenso.	Tendance en baisse.
+New incident.	Neuer Vorfall.	Nuevo incidente.	Nouvel incident.
+Magnitude	Magnitude	Magnitud	Magnitude

@@ -185,3 +185,11 @@ gallery) are unchanged.
 - `voice-cover.js` has an announce mode (`data-mode="announce"`): no call and no overlay; the Voice button switches short status lines on and says the current one.
 - Debug sits next to the voice button in every language (it looked for the English word "Voice" before, so in DE/ES/FR it could overlap).
 - Calm pace: deck grain 8 frames/s, readings once a second; grapple capture takes 60 s; reactor ring pulse 4 s.
+
+## v1.15.0: situation room
+- New `situation-room`: a civil global crisis monitor wall display, inspired by a wall screen Robert sent. Robert rejects weapons, so it is storms, earthquakes with aftershocks, wildfires, floods, power-grid and shipping disruptions only; no military, no government branding, title "Situation Room". Clearly labelled as invented example data.
+- New Ada package `UIM.Crisis` (`ada/src/uim-crisis.ads/.adb`): the 4-minute scenario (eight incidents that ramp up and down), severities, people affected, alert level, grid load, seismic activity, scan blips. One C entry `uim_crisis (Query, A, B)`; `UIM.crisis()` in lang.js; exported in `ada/build.sh`.
+- Regions are broad oceans and world regions ("North Atlantic", "Southern Asia" ...), not invented place names, so no web check was needed. Real countries appear only as map shapes.
+- Alert level history: Normal, then Elevated about 42 s in, High from about 91 s (the quake), back to Elevated near 166 s and Normal near 208 s.
+- Short phone name "Situation" in the top-bar dropdown; `?at=SECONDS` starts the scenario later for screenshots.
+- Calm pace: markers pulse every 3.2 s, scan circle turns every 15 s, readings and charts update once a second.

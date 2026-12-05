@@ -37,6 +37,10 @@ package UIM.API is
    function Ship (Query, A, B : Integer) return Integer
      with Export, Convention => C, External_Name => "uim_ship";
 
+   --  Numbers for the situation room (UIM.Crisis.Value): Query, A, B.
+   function Crisis (Query, A, B : Integer) return Integer
+     with Export, Convention => C, External_Name => "uim_crisis";
+
    --  Version of this core, e.g. "1.12.0".
    function Version return Integer
      with Export, Convention => C, External_Name => "uim_version";

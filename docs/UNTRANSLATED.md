@@ -1,4 +1,4 @@
-# What stays untranslated (v1.14.0)
+# What stays untranslated (v1.15.0)
 
 The language flags (🇩🇪 🇬🇧 🇪🇸 🇫🇷) switch every on-screen text, number format,
 clock format, unit and map place through the Ada core (`ada/`). The things
@@ -16,6 +16,7 @@ below stay as they are **on purpose**.
 | Terminal command words (`help`, `status`, `radar` …) and file names (`config.yml`) | verdant-os, aether-os | They are what you type. The sentences around them are translated. |
 | Brand / product names (VerdantOS, AetherOS, Leaflet, Esri, OpenStreetMap, RainViewer, GitHub) | maps, terminals | Names. |
 | Units that are already international (km/h, °C, hPa, µg/m³, NTU, MHz, dBZ, kt for air speed) | everywhere | Already metric / standard. |
+| `UTC` in the situation-room clock, `M 6.9` earthquake magnitudes (only the decimal comma changes) | situation-room | UTC is the international time standard; the clock there is deliberately not the flag's zone. |
 | The **Debug** button, its prompt and the version stamp | every page | Kept English so the debug files are easy to read; the report records the language. |
 | Machine process tables (`PID MODULE ADDR LOAD ST`, `0x… SYNC.L …` rows, module names and their `io.flush :: map` tags) | self-organizing-system | Generated machine output, like a hex dump. Its status words (OK/BUSY/IDLE/SYNC/MOVE/WAIT/DONE) now translate through Ada `texts.tsv` (since v1.13.5); its labels, hint and console lines (`Loading module... COMPLETE`, `> verify OK` …) are translated. |
 | Shell prompt `agri@verdant:~$` | verdant-os | It is a user@host prompt. |

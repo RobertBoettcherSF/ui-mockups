@@ -2,6 +2,7 @@ with UIM.Translate;
 with UIM.Format;
 with UIM.Places;
 with UIM.Ship;
+with UIM.Crisis;
 
 package body UIM.API is
 
@@ -97,6 +98,9 @@ package body UIM.API is
 
    function Ship (Query, A, B : Integer) return Integer is
      (UIM.Ship.Value (Query, A, B));
+
+   function Crisis (Query, A, B : Integer) return Integer is
+     (UIM.Crisis.Value (Query, A, B));
 
    function Version return Integer is
    begin

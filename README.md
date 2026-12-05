@@ -11,7 +11,8 @@
 - [Details](#details)
 - [Desktop OS mockups](#desktop-os-mockups)
 - [Ship screens (v1.14.0)](#ship-screens-v1140)
-- [Languages (v1.14.0)](#languages-v1140)
+- [Situation room (v1.15.0)](#situation-room-v1150)
+- [Languages (v1.15.0)](#languages-v1150)
 
 ## How it works
 
@@ -55,6 +56,7 @@ Every screen follows the selected flag: language, and wherever a map, coast, clo
 | [<img src="deck-camera/preview.png" width="240">](deck-camera/preview.png) | [`deck-camera`](deck-camera/index.html) | Deck security camera with switchable console view |
 | [<img src="probe-grapple/preview.png" width="240">](probe-grapple/preview.png) | [`probe-grapple`](probe-grapple/index.html) | Probe capture with six grapple lines and live tracking |
 | [<img src="bridge-reactors/preview.png" width="240">](bridge-reactors/preview.png) | [`bridge-reactors`](bridge-reactors/index.html) | Bridge wall display with reactor cores and status |
+| [<img src="situation-room/preview.png" width="240">](situation-room/preview.png) | [`situation-room`](situation-room/index.html) | Civil global crisis monitor wall display (example data) |
 
 ## How to open
 
@@ -70,7 +72,7 @@ Each of these mockups also shows a small hint in its bottom-right corner.
 - `verdant-os`, `aether-os`: type commands in the terminal and press **Enter**.
 - `secure-video-call`, `conference-grid`, `secure-comms-portal`, `global-ops-hub`: voice cover via the browser's built-in speech (Web Speech API). All four speak the selected language (🇩🇪 de-DE, 🇬🇧 en-GB with en-US only as a fallback voice, 🇪🇸 es-ES, 🇫🇷 fr-FR), using only that language's own system voices. Flow: a translated **Tap to hear** overlay → after the tap it turns into a pulsing **Connecting…** (further taps are ignored) → it disappears as soon as speech starts and speaker A is highlighted from the first word → at the end a red **Call ended** → a **Repeat?** dialog (Rejoin, or “Repeat the call?” on screens without their own end screen). Toggle with the bottom-left button or **V**; `?voice=off` disables it; the choice is remembered. Participants are shown as initial + surname (M. Venn, T. Ekker …) with gender-neutral roles in every language, so any voice fits.
 - **Voice language policy:** whenever a voice feature is added or changed, add the matching voice samples for every supported gallery language (currently DE, EN, ES, FR). Rollout happens one backlog item at a time. Keys and variables stay English internally; only display/spoken strings are translated.
-- **Every mockup**: red **Debug** button and a bright version stamp (e.g. `v1.14.0`) in the top-right corner; Debug sits bottom-left (next to Voice on call screens), so screenshots show the build. Debug asks for a short note (required) and downloads `debug-<mockup>-v<version>-<time>.json` with app version, URL and params, browser, screen size and the last 500 interaction events (clicks with target, keys, wheel, inputs, resize, visibility, focus, JS errors). On the four voice screens it also includes voice state, the speaker→line→voice plan, speaker changes and a `sync` block (speaker, voice, line, highlighted tile, match). Nothing personal beyond your note — send the file in the chat. In `conference-grid` the SPEAKING tile follows whichever caller is talking. Each caller has a named voice style (neutral / warm / energetic / calm, fixed rate and pitch); when a language has only one system voice, a voice of the other gender may be borrowed from another locale while the text stays in the selected language. Callers speak three rounds (intro and replies, more lines, goodbyes), then the call ends: SPEAKING clears and the Call ended screen shows (Rejoin restarts it).
+- **Every mockup**: red **Debug** button and a bright version stamp (e.g. `v1.15.0`) in the top-right corner; Debug sits bottom-left (next to Voice on call screens), so screenshots show the build. Debug asks for a short note (required) and downloads `debug-<mockup>-v<version>-<time>.json` with app version, URL and params, browser, screen size and the last 500 interaction events (clicks with target, keys, wheel, inputs, resize, visibility, focus, JS errors). On the four voice screens it also includes voice state, the speaker→line→voice plan, speaker changes and a `sync` block (speaker, voice, line, highlighted tile, match). Nothing personal beyond your note — send the file in the chat. In `conference-grid` the SPEAKING tile follows whichever caller is talking. Each caller has a named voice style (neutral / warm / energetic / calm, fixed rate and pitch); when a language has only one system voice, a voice of the other gender may be borrowed from another locale while the text stays in the selected language. Callers speak three rounds (intro and replies, more lines, goodbyes), then the call ends: SPEAKING clears and the Call ended screen shows (Rejoin restarts it).
 - **Updates**: each page checks `version.txt` on load; if a newer build is online, a green **Reload** button appears under the version stamp.
 
 ### Map data attributions
@@ -336,7 +338,18 @@ Three generic spaceship screens in electric blue on near-black. No film names, l
 
 All numbers on these screens come from the Ada core (`ada/src/uim-ship.ads`, `UIM.ship(query, a, b)`); the pages only draw them. Voice: the Voice button (off at first, because browsers only allow speech after a tap) speaks a short status line in the flag's language, e.g. "Deck 8, pressure zero. Alarm: no pressure." / "Pont 8, pression nulle …", and new events (deck change, capture, reactor warning) are announced while it is on. The Debug report has a `shipScreen` block with the current state.
 
-## Languages (v1.14.0)
+## Situation room (v1.15.0)
+
+**situation-room** is a *civil* global crisis monitor wall display (dark navy panels, cyan line work, red highlights). It shows storms, earthquakes with aftershocks, wildfires, floods, power-grid and shipping disruptions. There is nothing military, no weapons and no government branding; the title is just "Situation Room". The scenario is **invented example data** and the screen says so in its title bar.
+
+- Title bar: live UTC clock and the alert level (Normal / Elevated / High, stepping up and back down over a 4 minute scenario that then starts again).
+- Centre: world map; countries under an active incident glow red, markers pulse gently and carry red label boxes. Click a marker, a label or a table row for the detail card (type, region, severity, magnitude, people affected, trend).
+- Left: summary tiles (active incidents by type, people affected, strongest earthquake, grid load / storm wind / shipping delay, crew with neutral roles: Watch Officer M. Venn, Analyst K. Ashby).
+- Right: a "Satellite scan" circle with a sweeping line and incident blips, and the incident-index area chart (last 3 minutes, Elevated and High lines).
+- Bottom: incident table, grid-load and seismic-activity line chart, and a regional map of the selected incident.
+- All numbers and the scenario come from the Ada core (`ada/src/uim-crisis.ads`, `UIM.crisis(query, a, b)`); the page only draws them. Add `?at=SECONDS` to start later in the scenario (used for screenshots). Voice button (announce mode): says the alert level, number of incidents and people affected, the selected incident when you pick one, and new incidents / alert changes, in the flag's language. Phone (390 px): panels stack, no horizontal scroll.
+
+## Languages (v1.15.0)
 
 Pick a flag in the gallery (or add `?lang=de|es|fr|en` to any page). Every
 screen then shows its texts, numbers (`1.234,5`), 24 h clock, units and map
